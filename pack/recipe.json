@@ -1,0 +1,17 @@
+{
+  "about": "Frank, by Sample Found: a drum sequencer that writes two-bar grooves and plays them on the kit, with a page of its own. It needs the base and changes no place of the firmware. AGPL-3.0-only.",
+  "name": "Frank",
+  "version": 1,
+  "interface": 1,
+  "build": "build_frank",
+  "sources": ["frank_op1f/pack/frank.cpp", "frank_op1f/pack/frank_card.s"],
+  "works_with": [], "serves": [], "exports": [], "pictures": [],
+  "card": {
+    "level": 7, "frame": "frank_frame", "pick": null, "pictures": false, "input": "frank_input", "folders": [],
+    "asks": [
+      { "kind": "sequencer", "name": "frank", "for": "drum", "all_midi": false, "shown": "frank_shown", "tick": "frank_tick", "key": "frank_key", "run": "frank_run", "octave": null, "playing": null },
+      { "kind": "keeps", "name": "frank", "changed": "frank_changed", "keys": [ { "name": "generate_op1f", "files": ["tape"] } ] }
+    ]
+  },
+  "marks": [], "named": true, "sum": true, "path": null
+}
