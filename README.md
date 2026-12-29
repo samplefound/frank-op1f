@@ -8,7 +8,7 @@ Frank is a drum sequencer by Sample Found, made as a pack for [open-field](https
 
 ## Before you use it
 
-- **It is a beta.** It has been played on one OP-1 Field, running OS 1.7.3 with open-field 0.58. It has not been tried on 1.7.3+1 or beside other packs.
+- **It is a beta.** It has been played on one OP-1 Field, running OS 1.7.3 with open-field 0.58. It has been played beside Wren, and not beside other packs or on 1.7.3+1.
 - **Check the OS version before anything else.** It shows as the Field starts, and has to be 1.7.3 or 1.7.3+1. If it shows anything else, don't update yet: read [open-field's guide](https://github.com/LaP0573/open-field/blob/main/docs/guide.md) first, because an update can bring 1.7.6. A Field that has once been on OS 1.7.6 can never take open-field.
 - **It needs open-field,** which replaces the unit's firmware with a patched one. That voids the warranty, and a write that is interrupted or goes wrong can leave a Field unable to start for good. Bringing one back hasn't been tested. Read [open-field's notice](https://github.com/LaP0573/open-field/blob/main/NOTICE.md) first, since it is at your own risk.
 - **Keep the copy of your own firmware.** The install saves it as `os-1.7.3-yours.ldr` in the folder you pick on the computer. Keep a second copy somewhere safe, because it is the way back to the original firmware. Skip teenage engineering's updates while you want to keep Frank, since any of them takes open-field off.

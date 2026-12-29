@@ -1,4 +1,8 @@
 {"changes": [
+  {"version": 2, "date": "2026-12-29", "items": [
+    "Come back from the synth, change kits or switch him on while the tape plays, and he comes in on the beat.",
+    "With another machine's clock he plays when the tape plays, and waits for a count-in. It hasn't been tried on a Field."
+  ]},
   {"version": 1, "date": "2026-12-28", "items": [
     "First beta. 100 two-bar grooves for the drum, in time with the tape.",
     "Each knob gives its drum new takes, shift and turn sets how busy it is, and a press mutes it.",

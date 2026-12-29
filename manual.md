@@ -105,8 +105,8 @@ The groove, feel, takes, densities and mutes are kept with each tape. Open a tap
 ## Good to know
 
 - Frank plays while the drum is the instrument in hand. To play a synth over it, record the drums to tape first.
-- Stop the tape before you come back from the synth, change kits or switch him on. If it is already playing, he starts from his top, off the beat. To put him right, press `stop`, go back to a bar line and press `play`.
-- Following another machine's clock hasn't been tried. He should play whenever that clock runs, with the tape still or through a count-in, and a drum can ring on if the clock stops in the middle of a hit. Press `sequencer` to switch him off.
+- `play` starts him at his top, wherever the tape is, so press it on a bar line. Come back from the synth, change kits or switch him on while the tape plays, and he comes in where he would have been by then. If he lands on another beat, as he can when the tempo was changed meanwhile, press `stop`, go back to a bar line and press `play`.
+- Following another machine's clock hasn't been tried on a Field. He should play when the tape plays, as with the Field's own clock. A drum can ring on if that clock stops in the middle of a hit. Press `sequencer` to switch him off.
 - The creature may move in small steps instead of smoothly. The notes keep their own time.
 - Found a problem? Say what you pressed, which kit was loaded and which open-field release you have, at [the issues page](https://github.com/samplefound/frank-op1f/issues).
 

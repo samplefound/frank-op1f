@@ -25,11 +25,12 @@ extern "C" int op1f_note_off(const Op1fCard*, unsigned n, unsigned) { if (n > 12
 extern "C" int op1f_page_stand_in(const Op1fCard*, unsigned, void*) { return 1; }
 extern "C" int op1f_value_get(const Op1fCard*, unsigned, unsigned, const char*, char* o, unsigned) { if (!has) return OP1F_NO_FILE; int i = 0; do o[i] = kept[i]; while (kept[i++]); return i - 1; }
 extern "C" int op1f_value_set(const Op1fCard*, unsigned, unsigned, const char*, const char* t) { int i = 0; do { kept[i] = t[i]; mixin(text_sum, (w32)t[i]); } while (t[i++]); has = 1; return 0; }
-static unsigned at_place; extern "C" int op1f_tape_now(Op1fTapeNow* t) { t->place = at_place += 64; t->flags = OP1F_TAPE_MOVES; return 0; }
+static unsigned rolled = 640; extern "C" int op1f_tape_now(Op1fTapeNow* t) { t->place = rolled / 64 * 64; t->blocks = rolled / 64; t->flags = OP1F_TAPE_MOVES | OP1F_TAPE_PLAYS | OP1F_TAPE_NORMAL; return 0; }
 extern "C" int op1f_page_hold(const Op1fCard*, unsigned) { return 1; }
 extern "C" void op1f_paint_block(void*, int x, int y, int w, int h, const unsigned short* p, int stride, int) { mixin(paint_sum, (w32)(x * 1000000 + y * 1000 + w * 100 + h)); for (int j = 0; j < h; j++) for (int i = j & 1; i < w; i += 3) mixin(paint_sum, p[j * stride + i]); }
 static u32 fr, cnt; static void a_frame() { Op1fFrame f = {}; f.bytes = 40; f.frame = fr++; f.ms = fr * 16; f.page = &op1f_card_frank; f.canvas = &f; frank_frame(&f); }
-static void a_pulse(unsigned tempo) { Op1fTick t = {}; t.bytes = 32; t.host = 1; t.count = cnt++; t.tempo = tempo; t.clock = OP1F_CLOCK_TAPE; frank_tick(&t); }
+static void a_pulse(unsigned tempo) { Op1fTick t = {}; t.bytes = 32; t.host = 1; t.count = cnt++; t.tempo = tempo; t.clock = OP1F_CLOCK_TAPE; t.pulse = genfield::mod(cnt, 48); frank_tick(&t); rolled += 230; }      // 229.7 frames a pulse at 120
+static void away(unsigned pulses) { frank_run(1, OP1F_RUN_STOP); rolled += pulses * 230; cnt += pulses; frank_run(1, OP1F_RUN_ON); }
 int body_() {
     frank_shown(1, OP1F_SHOWN_UP); a_frame(); frank_run(1, OP1F_RUN_ON);
     u32 r = 99; bool dn[24] = {}; w32 worst = 0, paint_most = 0, paint_all = 0, tick_most = 0, painted = 0;
@@ -37,7 +38,9 @@ int body_() {
         r = genfield::mix32(r + 77); int k = (int)genfield::mod(r, 24);
         if (!(r >> 28 & 3)) { dn[k] = !dn[k]; Op1fKey e = {}; e.bytes = 32; e.host = 1; e.key = k; e.what = dn[k] ? OP1F_DOWN : OP1F_UP; frank_key(&e); }
         if (!(r >> 24 & 7)) { Op1fInput e = {}; e.bytes = 40; e.what = OP1F_TURN; e.key = r >> 8 & 3; e.turn = (r & 1 ? 1 : -1) * 2048; e.shift = r >> 9 & 1; e.mine = 1; frank_input(&e); }
+        if (genfield::mod(i, 37) == 36) away(r >> 20);                    // to the synth and back, the tape rolling on: where he comes in is a sum of its own
         for (int j = 0; j < 9; j++) { w32 a = clock_(); a_pulse(12000); a = clock_() - a; if (a > tick_most) tick_most = a; }
+        mixin(notes_sum, (w32)song);
         w32 a = clock_(); a_frame(); a = clock_() - a; if (a > worst) worst = a;
         creature::Look look; look.set = &set; look.g = &groove; look.on = 1; look.nfx = 0; look.held = 0; look.pos = i * 9216; look.step = i * 7; int f = creature::life.f; a = clock_(); if (!(i & 7)) { creature::paint(&look, look); a = clock_() - a; paint_all += a >> 4; painted++; if (a > paint_most) paint_most = a; } creature::life.f = f;
     }

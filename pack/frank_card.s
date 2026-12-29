@@ -22,7 +22,7 @@ op1f_card_frank_level:
 .global op1f_card_frank
 .type op1f_card_frank, STT_OBJECT
 op1f_card_frank:
-    .long 0x44524143, 64, 7, 1
+    .long 0x44524143, 64, 7, 2
     .ascii "Frank"
     .fill 11, 1, 0
     .long frank_frame
