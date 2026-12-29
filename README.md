@@ -9,6 +9,7 @@ Frank is a drum sequencer by Sample Found, made as a pack for [open-field](https
 ## Before you use it
 
 - **It is a beta.** It has been played on one OP-1 Field, running OS 1.7.3 with open-field 0.58. It has not been tried on 1.7.3+1 or beside other packs.
+- **Keep your Field off OS 1.7.6.** A Field that has once been on it can never take open-field.
 - **It needs open-field,** which replaces the unit's firmware with a patched one. Read [open-field's notice](https://github.com/LaP0573/open-field/blob/main/NOTICE.md) first: that can brick a unit, and it is at your own risk.
 - **The pack changes nothing in the firmware.** Frank keeps his settings with your tapes, through open-field.
 
