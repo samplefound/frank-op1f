@@ -1,4 +1,4 @@
-# Frank
+# Frank × OP-1 Field
 
 A drummer built from parts, for the OP-1 Field. Dig through 100 grooves, swap out his limbs, get him drunk and punch in fills and rolls.
 
