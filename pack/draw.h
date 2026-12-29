@@ -4,7 +4,11 @@
 // Smooth lines and flat fills in whole numbers, painted on a page of our own that send() hands to the base. No floating point, no
 // division by a variable (udiv below shifts and subtracts), nothing large on the stack.
 #pragma once
+#ifdef DRAW_ART          // another pack brings its own shapes and letters
+#include DRAW_ART
+#else
 #include "art.h"
+#endif
 typedef int32_t i32; typedef uint32_t u32; typedef uint8_t u8;
 typedef uint16_t u16; typedef uint32_t __attribute__((may_alias)) word;     // word: four bytes, or two pixels, at once
 extern "C" void op1f_paint_block(void*, int, int, int, int, const unsigned short*, int, int) __asm__("op1f_paint_block");
@@ -143,7 +147,7 @@ static void lay(unsigned colour) {
 // Repeat shows the creature three times over. Between keep(true) and keep(false) nothing is painted: every shape's cover
 // is left in `ink` in order. stamp() then paints the lot, moved sideways and as faint as asked. False from keep(false): it
 // didn't fit, and the caller draws it the long way.
-static bool keep(bool on) { kept.on = on; if (on) { kept.n = kept.full = kept.marks = 0; return true; } return !kept.full; }
+[[gnu::unused]] static bool keep(bool on) { kept.on = on; if (on) { kept.n = kept.full = kept.marks = 0; return true; } return !kept.full; }
 // Solid columns.
 static void columns(const Span* p, int n, i32 dx, i32 a, unsigned colour) {
     const u16* black = a < 256 ? tint(colour) : 0; u32 v = (u32)(255 * a) >> 8;
@@ -158,7 +162,7 @@ static void columns(const Span* p, int n, i32 dx, i32 a, unsigned colour) {
         if (a == 256) for (; y < e; y++, to += WIDE) *to = (u16)colour; else if (v) for (; y < e; y++, to += WIDE) over(to, v, black, colour);
     }
 }
-static void stamp(i32 dx, i32 faint) {
+[[gnu::unused]] static void stamp(i32 dx, i32 faint) {
     int m = 0;
     for (int k = 0; k < kept.n; k++) {
         const Stamp& s = kept.of[k]; const u8* from = s.at; i32 a = s.alpha == 256 ? faint : (s.alpha * faint) >> 8;
