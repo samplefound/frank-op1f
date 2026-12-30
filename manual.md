@@ -6,7 +6,7 @@ Frank plays the drum kit you have loaded, in time with the tape.
 
 ![The creature mid-groove, with the four drums stitched along the bottom](pictures/playing.png)
 
-> This is a beta. Update open-field on [the install page](https://lap0573.github.io/open-field/) first: Frank was made with release 0.58, and an older one may leave it out. If you haven't installed open-field yet, read the last chapter first: one wrong key in the install erases the Field.
+> Update open-field on [the install page](https://lap0573.github.io/open-field/) first: Frank was made with release 0.58, and an older one may leave it out. If you haven't installed open-field yet, read the last chapter first: one wrong key in the install erases the Field.
 
 ## Wake him up
 
