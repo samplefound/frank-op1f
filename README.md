@@ -1,6 +1,6 @@
 # Frank × OP-1 Field
 
-A drummer built from parts, for the OP-1 Field. Dig through 100 grooves, swap out his limbs, get him drunk and punch in fills and rolls.
+A drummer built from parts. Dig through 100 grooves, swap out his limbs, get him drunk and punch in fills and rolls.
 
 ![The creature mid-groove](pictures/playing.png)
 
@@ -23,7 +23,7 @@ Not made, endorsed or supported by teenage engineering. The names OP-1 Field and
 [samplefound.com/frank](https://samplefound.com/frank#op-1) has the steps in full. In short:
 
 1. Charge the Field, and install open-field once from [its install page](https://lap0573.github.io/open-field/), in Chrome on a computer. A Mac also needs Python 3 and libusb, which open-field's guide explains.
-2. Open the install page again with the Field switched on and plugged in, and press **connect**. Frank is in the **beta** tab. Press **add**, then **send to your OP-1**.
+2. Open the install page again with the Field switched on and plugged in, and press **connect**. Search the packs for **frank**. If the page says the match is in beta, press that line. Press **add**, then **send to your OP-1**.
 3. Press `T1` on the Field to say yes. It restarts with Frank on it.
 
 If the Field won't start with a pack on, hold `help`, the speech bubble, as you switch it on, and keep holding until the start screen appears. It starts that one time without packs, so you can delete the pack's file from the `packs` folder in disk mode. On a Mac that takes an MTP program such as OpenMTP.
@@ -44,3 +44,5 @@ Frank's groove engine comes from Sample Found's [Found OS](https://github.com/sa
 ## License
 
 GNU Affero General Public License, version 3 only ([LICENSE](LICENSE)), with an added permission so it can be shared for use with the Field's closed system ([LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md)). Copyright (C) 2026 Sample Found. What came from others is in [CREDITS.md](CREDITS.md). The beats you make with it are yours.
+
+Art direction by Worn PK, drawn with Claude.
