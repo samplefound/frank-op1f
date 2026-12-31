@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Sample Found
-// generate/generate_int.h in JavaScript, function for function, so the mockup plays what the Field would play.
+// generate/generate_int.h in JavaScript, function for function, so the page plays what the Field would play.
 const T = {}; for (const k in D64) { const b = atob(D64[k][1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); T[k] = new D64[k][0](u.buffer); }
 const NDRUM = 4, STEPS = 32, SLOTS = 64, AS_PLAYED = 3, QUARTER = 98304, PULSE = 1024, STEP = 24576, SLOT = 12288, HALF = 6144, LOOP = QUARTER * 8, BAR = QUARTER * 4, NEVER = 0x7fffffff;
 const KICK = 4, SNARE = 5, GHOST_KICK = 0, DRUM_PADS = [[4], [5], [6, 7, 11, 2], [0, 8]];

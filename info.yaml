@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
+id: ent_257T8RMCVNSDAGTWS1TCTTR7SW
+name: Frank × OP-1 Field
+kind: firmware
+firmware_type: user-plugin
+summary: open-field pack that adds a drum sequencer to the OP-1 Field, with 100 grooves, new takes for each drum, and fills and rolls to punch in from the keys.
+description: |
+  The grooves are two bars long and play in time with the tape. Each knob gives its drum new takes, sets how busy it is, or mutes it. The feel runs from mechanical to drunk. The settings are kept with the tapes. On the screen is Frank, a drummer built from parts.
+
+  It needs open-field, which replaces the OP-1 Field's firmware with a patched one. That voids the warranty, and a write that goes wrong can leave a Field unable to start for good. Bringing one back hasn't been tested. One wrong key while installing open-field erases every recording and patch. The pack itself changes nothing in the firmware. The Field has to be on OS 1.7.3 or 1.7.3+1. One that has ever been on 1.7.6 can never take open-field.
+
+  It has been played on one OP-1 Field, on OS 1.7.3 with open-field 0.58. OS 1.7.3+1 hasn't been tried.
+
+  Not affiliated with teenage engineering.
+authors:
+  - name: Sample Found
+    url: https://github.com/samplefound
+license: AGPL-3.0-only
+license_notes: Has an added permission, in LICENSE-EXCEPTION.md, for sharing it for use with the Field's closed system. The groove statistics are adapted from Google's Groove MIDI Dataset (CC BY 4.0). The rest of the credits are in CREDITS.md.
+source_status: open
+hosts:
+  - device: teenage-engineering-op-1-field
+    tested:
+      - { version: "2", result: works, on: hardware }
+features: [sequencer, generative]
+tags: [drums, open-field]
+install:
+  mechanism: [web-installer]
+artifacts:
+  - name: Pack
+    file: Frank.pack
+    format: other
+    requires_stock: "1.7.3"
+media:
+  - type: image
+    file: pictures/listing.png
+    alt: Frank, a robot with a television for a head, a green top hat and one orange boot, holds a hammer and a ghost on a string between two electric coils.
+homepage: https://samplefound.com/frank#op-1
+links:
+  manual: manual.md
+  issues: https://github.com/samplefound/frank-op1f/issues
+x-altstrument:
+  schema: https://altstrument.org/schema/x-altstrument/v1.json
+  maturity: stable
